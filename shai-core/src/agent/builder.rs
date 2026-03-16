@@ -147,10 +147,18 @@ impl AgentBuilder {
                 .map_err(|e| AgentError::LlmError(e.to_string()))?
         );
 
+        // Resolve model: use config value if set, otherwise ask the provider
+        let model = if config.llm_provider.model.is_empty() {
+            llm_client.default_model().await
+                .map_err(|e| AgentError::LlmError(format!("Failed to resolve default model: {}", e)))?
+        } else {
+            config.llm_provider.model.clone()
+        };
+
         // Create brain with custom system prompt and temperature
         let brain = Box::new(CoderBrain::with_custom_prompt(
             llm_client.clone(),
-            config.llm_provider.model.clone(),
+            model,
             config.system_prompt.clone(),
             config.temperature,
         ));

@@ -223,13 +223,11 @@ impl ShaiConfig {
 impl Default for ShaiConfig {
     fn default() -> Self {
         Self {
-            // default to ovhcloud qwen3 in anonymous mode
+            // default to local ollama instance
             providers: vec![ProviderConfig {
-                provider: "ovhcloud".to_string(),
-                env_vars: HashMap::from([
-                    (String::from("OVH_BASE_URL"), String::from("https://qwen-3-32b.endpoints.kepler.ai.cloud.ovh.net/api/openai_compat/v1"))
-                ]),
-                model: "Qwen3-32B".to_string(),
+                provider: "ollama".to_string(),
+                env_vars: HashMap::new(),
+                model: String::new(), // resolved dynamically by OllamaProvider::default_model()
                 tool_method: ToolCallMethod::FunctionCall
             }],
             selected_provider: 0,

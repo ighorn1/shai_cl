@@ -25,13 +25,11 @@ impl OllamaProvider {
         Self { client }
     }
 
-    /// Create OVH Cloud provider from environment variables
-    /// Returns None if required environment variables are not set
+    /// Create Ollama provider from environment variables
+    /// Always returns Some since Ollama has a default base URL
     pub fn from_env() -> Option<Self> {
-        std::env::var("OLLAMA_BASE_URL").ok().map(|api_key| {
-            let base_url = std::env::var("OLLAMA_BASE_URL").ok();
-            Self::new(base_url)
-        })
+        let base_url = std::env::var("OLLAMA_BASE_URL").ok();
+        Some(Self::new(base_url))
     }
 }
 
