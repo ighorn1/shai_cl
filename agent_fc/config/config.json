@@ -1,0 +1,15 @@
+{
+  "agent_id": "example_fc",
+  "mqtt": {
+    "host": "localhost",
+    "port": 1883
+  },
+  "llm": {
+    "base_url": "http://localhost:11434/v1",
+    "model": "",
+    "temperature": 0.3
+  },
+  "system_prompt": "config/system_prompt.txt",
+  "queue_db": "data/queue.db",
+  "use_llm_coordinator": false
+}
